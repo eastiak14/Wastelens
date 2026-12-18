@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="dark"] {
+  --bg-app: #090d16;
+  --bg-sidebar: #0d121f;
+  --bg-header: rgba(13, 18, 31, 0.85);
+  --bg-card: rgba(17, 24, 39, 0.88);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --border-theme: rgba(255, 255, 255, 0.09);
+  --text-heading: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --chart-grid: #1e293b;
+  --chart-text: #94a3b8;
+  --tooltip-bg: #0f172a;
+}
+
+[data-theme="light"] {
+  --bg-app: #f3f6f4;
+  --bg-sidebar: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.88);
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-hover: #f1f5f9;
+  --border-theme: #e2e8f0;
+  --text-heading: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --chart-grid: #e2e8f0;
+  --chart-text: #64748b;
+  --tooltip-bg: #ffffff;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-body);
+    @apply font-sans antialiased transition-colors duration-200;
+    min-height: 100vh;
+  }
+  [data-theme="dark"] body {
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(16, 185, 129, 0.09), transparent),
+      radial-gradient(ellipse 50% 40% at 85% 95%, rgba(6, 182, 212, 0.07), transparent);
+  }
+  [data-theme="light"] body {
+    background-image:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(16, 185, 129, 0.07), transparent),
+      radial-gradient(ellipse 50% 40% at 85% 95%, rgba(245, 158, 11, 0.05), transparent);
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-500/40 rounded-full; }
+  select option {
+    background-color: var(--bg-sidebar);
+    color: var(--text-heading);
+  }
+}
+
+@layer components {
+  .text-heading { color: var(--text-heading); }
+  .text-body { color: var(--text-body); }
+  .text-muted { color: var(--text-muted); }
+  .surface-subtle {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-theme);
+  }
+  .border-theme { border-color: var(--border-theme); }
+
+  .card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-theme);
+    @apply backdrop-blur-xl rounded-2xl p-5 shadow-lg transition-all;
+  }
+  .card-sm {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-theme);
+    @apply backdrop-blur-xl rounded-xl p-4 shadow-sm;
+  }
+  .badge-risk-high {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-500 border border-rose-500/25;
+  }
+  .badge-risk-medium {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-500 border border-amber-500/25;
+  }
+  .badge-risk-low {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25;
+  }
+  .btn-primary {
+    @apply px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-semibold rounded-xl transition-all text-sm shadow-md shadow-emerald-600/20;
+  }
+  .btn-secondary {
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-theme);
+    color: var(--text-heading);
+    @apply px-4 py-2 font-medium rounded-xl transition-all text-sm hover:opacity-85;
+  }
+  .btn-danger {
+    @apply px-4 py-2 bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 font-medium rounded-xl transition-all text-sm border border-rose-500/25;
+  }
+  .nav-link {
+    color: var(--text-muted);
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all text-sm font-medium;
+  }
+  .nav-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-heading);
+  }
+  .nav-link.active {
+    @apply text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 font-semibold;
+  }
+  .stat-card {
+    @apply card flex flex-col gap-1 hover:border-emerald-500/35 hover:-translate-y-0.5 transition-all duration-200;
+  }
+  .status-pill {
+    @apply text-xs text-emerald-500 bg-emerald-500/10 border border-emerald-500/25 rounded-full px-3 py-0.5 font-medium;
+  }
+  .demo-badge {
+    @apply text-xs text-amber-500 bg-amber-500/10 border border-amber-500/25 rounded-full px-3 py-0.5 font-medium;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent;
+  }
+  .animate-fade-in { animation: fadeIn 0.35s ease-out; }
+  .animate-slide-in { animation: slideIn 0.3s ease-out; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { transform: translateX(-10px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Recharts theme-aware overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: var(--chart-grid) !important; }
+.recharts-text { fill: var(--chart-text) !important; }
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--tooltip-bg) !important;
+  border: 1px solid var(--border-theme) !important;
+  border-radius: 12px !important;
+  color: var(--text-heading) !important;
+}
